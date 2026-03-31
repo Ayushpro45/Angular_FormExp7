@@ -1,0 +1,33 @@
+<div class="container">
+  <h1>Add New Item</h1>
+
+  <form [formGroup]="itemForm" (ngSubmit)="addItem()" class="item-form">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input id="title" type="text" formControlName="title" placeholder="Enter item title" />
+      <div *ngIf="itemForm.get('title')?.invalid && (itemForm.get('title')?.dirty || itemForm.get('title')?.touched)" class="error-message">
+        Title is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description" placeholder="Enter item description"></textarea>
+      <div *ngIf="itemForm.get('description')?.invalid && (itemForm.get('description')?.dirty || itemForm.get('description')?.touched)" class="error-message">
+        Description is required.
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="itemForm.invalid">Add Item</button>
+  </form>
+
+  <div class="items-list" *ngIf="items().length > 0">
+    <h2>Items Added</h2>
+    <ul>
+      <li *ngFor="let item of items()">
+        <strong>{{ item.title }}</strong>
+        <p>{{ item.description }}</p>
+      </li>
+    </ul>
+  </div>
+</div>
